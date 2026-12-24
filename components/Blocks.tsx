@@ -1,0 +1,7 @@
+import Image from "next/image";
+import Link from "next/link";
+import {services,site,steps} from "@/data/site";
+export const PageHero=({title,text,image}:{title:string;text:string;image?:string})=><section className="bg-gradient-to-br from-sky to-white"><div className={`wrap ${image?"grid items-center gap-8 md:grid-cols-2":""}`}><div><h1>{title}</h1><p className="mt-4 max-w-2xl text-lg">{text}</p></div>{image&&<Image src={image} alt={title} width={1200} height={675} className="aspect-video w-full rounded-2xl object-cover shadow-lg"/>}</div></section>;
+export const Services=()=><section className="wrap"><h2>Services</h2><div className="grid3">{services.map(s=><Link key={s.slug} href={`/services/${s.slug}`} className="card overflow-hidden !p-0 transition hover:-translate-y-1 hover:shadow-lg"><Image src={s.image} alt={s.title} width={800} height={500} className="aspect-[16/10] w-full object-cover"/><div className="p-6"><h3>{s.title}</h3><p className="mt-2">{s.intro}</p></div></Link>)}</div></section>;
+export const Process=()=><section className="wrap"><h2>Our process</h2><ol className="grid3 list-inside list-decimal">{steps.map(s=><li className="card" key={s}>{s}</li>)}</ol></section>;
+export const CTA=()=><section className="bg-navy text-center text-white"><div className="wrap"><h2 className="!text-white">Tell us about your project</h2><div className="flex flex-wrap justify-center gap-3"><Link className="btn alt" href="/contact">Send an inquiry</Link><a className="btn !bg-royal" href={site.booking}>Book a Meeting</a></div></div></section>;
